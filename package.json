@@ -1,0 +1,17 @@
+{
+  "name": "snowpost",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive winter post-office snow globe.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node qa/visual.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "three": "^0.180.0"
+  }
+}

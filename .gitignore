@@ -1,0 +1,17 @@
+node_modules/
+dist/
+proofs/*
+!proofs/island.webp
+!proofs/share.png
+qa/*.png
+qa/*-output.txt
+qa/.tmp-*
+qa/postcard-preview.html
+arcade/preview-*.png
+arcade/check-output.txt
+dates/screens/
+dates/check-output.txt
+dates/harness.html
+world/_harness/
+world/*.png
+.DS_Store
