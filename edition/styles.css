@@ -422,3 +422,38 @@ main { position: relative; z-index: 2; min-height: 100svh; padding: clamp(32px, 
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .snow { display: none; }
 }
+
+/* Mobile regression fixes */
+.dialog-close { position: sticky; top: -21px; right: auto; float: right; z-index: 6; margin: -21px -4px -23px auto; background: rgba(255,248,233,.92); border-radius: 50%; box-shadow: 0 2px 8px rgba(24,42,70,.16); }
+@media (max-width: 680px) { .dialog-close { top: -15px; } }
+
+@media (max-width: 680px) {
+  .route-stamp { font-size: clamp(11.5px, 3vw, 12.5px); line-height: 1.14; }
+  .is-en .route-stamp { font-size: clamp(11px, 2.75vw, 11.5px); line-height: 1.1; }
+  .midnight-line { bottom: calc(106px + var(--safe-bottom)); }
+  .progress-postmark { bottom: calc(150px + var(--safe-bottom)); }
+}
+@media (max-width: 380px) {
+  .route-stamp { font-size: 11.5px; line-height: 1.14; }
+  .is-en .route-stamp { font-size: 11px; line-height: 1.1; }
+  .midnight-line { bottom: calc(124px + var(--safe-bottom)); }
+  .progress-postmark { bottom: calc(168px + var(--safe-bottom)); }
+}
+@media (max-width: 340px) {
+  .is-en .route-keepsake { font-size: 10.5px; }
+}
+
+@media (max-width: 340px) and (max-height: 620px) {
+  .dialog-catch .dialog-frame { padding-top: 16px; padding-bottom: 12px; }
+  .dialog-catch .dialog-close { top: -5px; }
+  .dialog-catch .dialog-ornament { margin-bottom: 6px; }
+  .dialog-catch .dialog-heading { margin-bottom: 4px; }
+  .dialog-catch .spg-hud { margin-bottom: 4px; }
+  .dialog-catch .spg-instruction { margin-bottom: 4px; }
+  .dialog-catch .spg-canvas { height: 240px; }
+  .dialog-catch .spg-win-overlay { padding: 4px; }
+  .dialog-catch .spg-win-badge { width: 48px; height: 48px; margin-bottom: 0; }
+  .dialog-catch .spg-win-card { padding: 8px 12px; }
+  .dialog-catch .spg-win-body { margin-bottom: 6px; }
+  .dialog-catch .spg-win-meta { margin-bottom: 6px; }
+}

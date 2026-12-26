@@ -503,12 +503,16 @@ export function initSnowpost({ createWorld, mountGame, mountDates = null, fallba
   }
 
   function handlePick(id) {
-    if (id === 'tree') openDialog('catch');
-    else if (id === 'presents') openDialog('pairs');
-    else if (id === 'mailbox') openDialog('letter');
-    else if (id === 'star') openDialog('wish');
-    else if ((id === 'dates' || id === 'lottery' || id === 'tickets' || id === 'machine') && mountDates) openDialog('dates');
-    else if (id === 'capybara') pet();
+    const dialogAliases = {
+      catch: 'catch', tree: 'catch',
+      pairs: 'pairs', presents: 'pairs',
+      wish: 'wish', star: 'wish',
+      letter: 'letter', mailbox: 'letter',
+      dates: 'dates', lottery: 'dates', tickets: 'dates', machine: 'dates',
+    };
+    const dialogId = Object.hasOwn(dialogAliases, id) ? dialogAliases[id] : null;
+    if (dialogId && (dialogId !== 'dates' || mountDates)) openDialog(dialogId);
+    else if (id === 'pet' || id === 'capybara') pet();
     else if (id === 'sky' || id === 'empty') { burst(innerWidth * (0.25 + Math.random() * 0.5), innerHeight * 0.35, false); toast(t('sky')); }
   }
 
